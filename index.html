@@ -83,16 +83,22 @@ h2{font-family:var(--display);font-size:clamp(36px,5.6vw,72px);letter-spacing:-.
 .feat .shot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(245,185,66,.25),transparent 60%)}
 .phone{position:relative;width:250px;border-radius:36px;padding:9px;background:#1e1b19;box-shadow:0 40px 90px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08);transform:rotate(-5deg) translateY(40px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .feat:hover .phone{transform:rotate(0) translateY(16px)}
-.phone img{width:100%;display:block;border-radius:28px}
+.phone img{width:100%;display:block;border-radius:28px;image-rendering:pixelated}
 .sticker{position:absolute;right:9%;top:52px;width:128px;height:128px;border-radius:50%;background:var(--accent);color:#120600;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.1;transform:rotate(12deg);animation:spin 18s linear infinite;z-index:2}
 @keyframes spin{to{transform:rotate(372deg)}}
 
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto}
-.gallery figure{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;background:var(--panel);aspect-ratio:390/844}
-.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.gallery{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:16px}
+.gallery figure{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;background:var(--panel);aspect-ratio:16/10}
+.gallery figure:last-child{aspect-ratio:auto}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;transition:transform .8s}
 .gallery figure:hover img{transform:scale(1.04)}
 .gallery figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:11px;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px)}
 
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.shots figure{margin:0}
+.shots img{width:100%;aspect-ratio:390/844;object-fit:cover;display:block;border-radius:18px;border:1px solid var(--line);background:var(--panel);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shots figure:hover img{transform:translateY(-6px)}
+.shots figcaption{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:10px}
 /* upcoming */
 .list{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:20px;padding:30px 4px;border-bottom:1px solid var(--line);transition:padding .4s,background .4s}
@@ -132,7 +138,7 @@ footer a:hover{color:var(--text)}
   .sub{grid-template-columns:1fr}.scroll{display:none}
   .feat{grid-template-columns:1fr}.feat .info{padding:34px 26px}
   .feat .shot{min-height:440px}.sticker{width:96px;height:96px;font-size:12px;right:6%}
-  .gallery{grid-template-columns:1fr 1fr;gap:10px}
+  .shots{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots figure{scroll-snap-align:start}
   .bento{grid-template-columns:1fr 1fr}
   .item{grid-template-columns:44px 1fr}.item .st{display:none}
 }
@@ -182,15 +188,19 @@ footer a:hover{color:var(--text)}
     </div>
     <div class="shot">
       <div class="sticker">COMING<br>SOON<br>ON PLAY</div>
-      <div class="phone"><img src="assets/pouch-main.webp" alt="월급 금화 주머니 메인 화면"></div>
+      <div class="phone"><img src="assets/pouch-work.webp" alt="월급 금화 주머니 메인 화면"></div>
     </div>
   </article>
 
-  <div class="gallery reveal">
-    <figure><img src="assets/pouch-pet.webp" alt="점심시간 반려 친구"><figcaption>LUNCH BREAK — 반려 친구</figcaption></figure>
-    <figure><img src="assets/pouch-settle.webp" alt="퇴근 정산"><figcaption>PAYDAY — 쾅! 정산</figcaption></figure>
+  <div class="shots reveal">
+    <figure><img src="assets/pouch-work.webp" alt="근무 중 화면"><figcaption>01 — 근무 중, 금화가 쌓여요</figcaption></figure>
+    <figure><img src="assets/pouch-lunch.webp" alt="점심시간 화면"><figcaption>02 — 점심엔 친구가 놀아요</figcaption></figure>
+    <figure><img src="assets/pouch-attendance.webp" alt="출근 도장판"><figcaption>03 — 출근 도장 쾅</figcaption></figure>
+    <figure><img src="assets/pouch-shop.webp" alt="주머니 꾸미기 상점"><figcaption>04 — 주머니 꾸미기</figcaption></figure>
+    <figure><img src="assets/pouch-payday.webp" alt="퇴근 망치 정산"><figcaption>05 — 퇴근하면 망치로 쾅쾅</figcaption></figure>
   </div>
 </div></section>
+
 
 <section id="how"><div class="wrap">
   <div class="head reveal"><div><span class="idx">(02) — PROCESS</span><h2>How we build</h2></div><p>작은 스튜디오지만, 만드는 방식은 제대로.</p></div>
