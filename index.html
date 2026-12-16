@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anyway.Studio — 어쨌든, 재밌는 걸 만듭니다</title>
-<meta name="description" content="Anyway.Studio — 작고 재밌는 앱을 만드는 1인 스튜디오. 월급 금화 주머니 외.">
+<meta name="description" content="Anyway.Studio — 작고 재밌는 게임과 앱을 만드는 1인 스튜디오. 월급 금화 주머니, 장어의 꿈, 한 장의 군단.">
 <meta property="og:title" content="Anyway.Studio">
 <meta property="og:description" content="어쨌든, 재밌는 걸 만듭니다. 1인 앱 스튜디오.">
 <meta property="og:image" content="https://hahahohohun.github.io/assets/pouch-settle.webp">
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2308080a'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='38' fill='%23f3efe8'>A</text><circle cx='50' cy='48' r='5' fill='%23ff6a2b'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#08080a;--panel:#111114;--line:#232329;--text:#f3efe8;--mute:#8d8a94;--accent:#ff6a2b;--gold:#f5b942;--r:20px;
@@ -31,7 +31,7 @@ nav a:hover{opacity:.6}
 .dot{color:var(--accent)}
 
 /* hero */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 48px;position:relative}
+.hero{display:flex;flex-direction:column;padding:150px 0 64px;position:relative}
 .glow{position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,106,43,.18),transparent 60%);filter:blur(20px);pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-44%,-56%) scale(1.1)}}
 .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--line);padding-top:16px;margin-bottom:28px;flex-wrap:wrap;gap:10px}
@@ -94,11 +94,63 @@ h2{font-family:var(--display);font-size:clamp(36px,5.6vw,72px);letter-spacing:-.
 .gallery figure:hover img{transform:scale(1.04)}
 .gallery figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:11px;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px)}
 
-.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.shots{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:14px;margin-top:16px}
 .shots figure{margin:0}
 .shots img{width:100%;aspect-ratio:390/844;object-fit:cover;display:block;border-radius:18px;border:1px solid var(--line);background:var(--panel);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .shots figure:hover img{transform:translateY(-6px)}
 .shots figcaption{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:10px}
+
+/* game: eel */
+.proj{margin-top:120px}
+.proj .ptag{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.proj .ptag b{color:var(--accent);font-weight:600}
+.eel{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:560px;display:flex;align-items:flex-end;background:#030806}
+.eel>img.bgk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04);transition:transform 6s ease,opacity .8s}
+.eel:hover>img.bgk{transform:scale(1.1);opacity:.7}
+.eel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,6,.1) 0%,rgba(3,8,6,.55) 45%,#030806 100%),radial-gradient(ellipse at 30% 40%,rgba(80,160,130,.18),transparent 60%);z-index:1}
+.eel::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.eel .in{position:relative;z-index:3;padding:52px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;width:100%}
+.eel .logo{width:min(420px,80%);display:block;margin-bottom:22px;filter:drop-shadow(0 6px 30px rgba(0,0,0,.8))}
+.eel .tl{font-family:"Nanum Myeongjo",serif;font-size:clamp(20px,2.4vw,28px);color:#d9efe6;letter-spacing:-.01em}
+.eel .desc{color:#b9c8c2;font-size:15px;margin-top:14px;max-width:520px}
+.eel ul{list-style:none;display:grid;gap:10px;font-size:14px;color:#cfdcd7}
+.eel ul li{padding-left:18px;position:relative}
+.eel ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:#7fd1b4}
+.eel .specs{grid-template-columns:repeat(4,1fr);border-color:rgba(255,255,255,.1);margin-top:26px}
+.eel .specs b{color:#eaf6f1}
+.wide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.wide figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#050807}
+.wide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s,filter .8s;filter:saturate(.85)}
+.wide figure:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.wide figcaption{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:11px;color:#d7e6e0;text-shadow:0 1px 6px #000}
+
+/* game: cards */
+.cac{display:grid;grid-template-columns:1fr 1fr;border-radius:28px;overflow:hidden;border:1px solid #4a3523;background:linear-gradient(160deg,#2a1c12,#17110c 70%);position:relative}
+.cac::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(245,205,140,.08) 1px,transparent 1px);background-size:14px 14px}
+.cac .info{padding:52px;position:relative;z-index:1;display:flex;flex-direction:column}
+.cac .logo{width:min(360px,90%);image-rendering:pixelated;display:block;margin-bottom:6px}
+.cac .ko{font-size:15px;color:#e8c99a;font-weight:700;letter-spacing:.02em}
+.cac h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;line-height:1.15;margin:18px 0 14px;font-weight:800;color:#fbeedb}
+.cac .desc{color:#d9c6ab;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;font-family:var(--mono);font-size:11px;color:#e8d3b4}
+.flow span{padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid #4a3523}
+.flow em{color:#f0a35a;font-style:normal;align-self:center}
+.cac .specs{border-color:#4a3523}.cac .specs div{color:#a88d6c}.cac .specs b{color:#fbeedb}
+.fan{position:relative;display:flex;align-items:center;justify-content:center;min-height:460px;z-index:1}
+.fan img{position:absolute;width:190px;image-rendering:pixelated;filter:drop-shadow(0 20px 30px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan img:nth-child(1){transform:translateX(-120px) rotate(-14deg) translateY(16px)}
+.fan img:nth-child(2){transform:translateY(-10px);z-index:2}
+.fan img:nth-child(3){transform:translateX(120px) rotate(14deg) translateY(16px)}
+.cac:hover .fan img:nth-child(1){transform:translateX(-160px) rotate(-20deg) translateY(10px)}
+.cac:hover .fan img:nth-child(2){transform:translateY(-30px) scale(1.05)}
+.cac:hover .fan img:nth-child(3){transform:translateX(160px) rotate(20deg) translateY(10px)}
+@media(max-width:860px){
+  .eel .in{grid-template-columns:1fr;padding:30px 24px;gap:24px}.eel{min-height:auto}
+  .eel .specs{grid-template-columns:repeat(2,1fr)}
+  .wide{grid-template-columns:repeat(6,82%);overflow-x:auto;scroll-snap-type:x mandatory}.wide figure{scroll-snap-align:start}
+  .cac{grid-template-columns:1fr}.cac .info{padding:32px 24px}.fan{min-height:320px}.fan img{width:130px}
+  .fan img:nth-child(1){transform:translateX(-80px) rotate(-14deg) translateY(12px)}.fan img:nth-child(3){transform:translateX(80px) rotate(14deg) translateY(12px)}
+}
 /* upcoming */
 .list{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:20px;padding:30px 4px;border-bottom:1px solid var(--line);transition:padding .4s,background .4s}
@@ -138,7 +190,7 @@ footer a:hover{color:var(--text)}
   .sub{grid-template-columns:1fr}.scroll{display:none}
   .feat{grid-template-columns:1fr}.feat .info{padding:34px 26px}
   .feat .shot{min-height:440px}.sticker{width:96px;height:96px;font-size:12px;right:6%}
-  .shots{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots figure{scroll-snap-align:start}
+  .shots{grid-template-columns:repeat(var(--n,5),72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots figure{scroll-snap-align:start}
   .bento{grid-template-columns:1fr 1fr}
   .item{grid-template-columns:44px 1fr}.item .st{display:none}
 }
@@ -150,32 +202,32 @@ footer a:hover{color:var(--text)}
 
 <nav><div class="wrap">
   <a href="#">Anyway<span class="dot">.</span>Studio</a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#how">Process</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <header class="hero"><div class="glow"></div><div class="wrap">
-  <div class="meta"><span class="live">Now building</span><span>Seoul, KR</span><span>Est. 2026</span><span>Indie app studio</span></div>
+  <div class="meta"><span class="live">Now building · 3 titles</span><span>Seoul, KR</span><span>Est. 2026</span><span>Indie game &amp; app studio</span></div>
   <h1 class="word" aria-label="Anyway.Studio">
     <span class="row"><span class="l">Anyway<span class="period">.</span></span></span>
     <span class="row"><span class="l stroke">Studio</span></span>
   </h1>
   <div class="sub">
-    <p><b>어쨌든, 재밌는 걸 만듭니다.</b><br>지루한 하루에 작은 즐거움을 얹는 앱을 기획부터 픽셀, 배포 파이프라인까지 직접 만드는 1인 스튜디오.</p>
+    <p><b>어쨌든, 재밌는 걸 만듭니다.</b><br>지루한 하루에 작은 즐거움을 얹는 게임과 앱을 기획부터 픽셀, 배포 파이프라인까지 직접 만드는 1인 스튜디오.</p>
     <div class="scroll"><i></i>Scroll</div>
   </div>
 </div></header>
 
 <div class="marq" aria-hidden="true"><div class="track">
-  <span>Pixel art</span><em>✦</em><span>Tiny games</span><em>✦</em><span>Daily rituals</span><em>✦</em><span>Made with care</span><em>✦</em><span>Anyway.</span><em>✦</em>
-  <span>Pixel art</span><em>✦</em><span>Tiny games</span><em>✦</em><span>Daily rituals</span><em>✦</em><span>Made with care</span><em>✦</em><span>Anyway.</span><em>✦</em>
+  <span>Pixel art</span><em>✦</em><span>Horror</span><em>✦</em><span>Card battles</span><em>✦</em><span>Daily rituals</span><em>✦</em><span>Made with care</span><em>✦</em><span>Anyway.</span><em>✦</em>
+  <span>Pixel art</span><em>✦</em><span>Horror</span><em>✦</em><span>Card battles</span><em>✦</em><span>Daily rituals</span><em>✦</em><span>Made with care</span><em>✦</em><span>Anyway.</span><em>✦</em>
 </div></div>
 
 <section id="work"><div class="wrap">
-  <div class="head reveal"><div><span class="idx">(01) — SELECTED WORK</span><h2>Featured</h2></div><p>지금 Google Play 출시를 앞두고 있는 첫 번째 앱.</p></div>
+  <div class="head reveal"><div><span class="idx">(01) — SELECTED WORK</span><h2>Work</h2></div><p>지금 만들고 있는 세 가지. 앱 하나, 게임 둘.</p></div>
 
   <article class="feat reveal">
     <div class="info">
-      <span class="tagline">ANDROID · 2026</span>
+      <span class="tagline">01 · ANDROID · 2026</span>
       <h3>월급 금화 주머니</h3>
       <p class="desc">일하는 동안 월급이 금화가 되어 주머니에 쌓여요. 퇴근 시간이 오면 망치로 주머니를 쾅 내려쳐 오늘 번 금화를 정산합니다. 점심시간엔 반려 친구가 놀고, 출근 도장을 모아 주머니를 꾸며요.</p>
       <div class="specs">
@@ -199,25 +251,78 @@ footer a:hover{color:var(--text)}
     <figure><img src="assets/pouch-shop.webp" alt="주머니 꾸미기 상점"><figcaption>04 — 주머니 꾸미기</figcaption></figure>
     <figure><img src="assets/pouch-payday.webp" alt="퇴근 망치 정산"><figcaption>05 — 퇴근하면 망치로 쾅쾅</figcaption></figure>
   </div>
-</div></section>
 
+  <div class="proj reveal" id="eel">
+    <div class="ptag"><b>02</b> STEAM · PC · HORROR</div>
+    <article class="eel">
+      <img class="bgk" src="assets/eel-03.webp" alt="">
+      <div class="in">
+        <div>
+          <img class="logo" src="assets/eel-logo.webp" alt="장어의 꿈 · Dream of the Eel">
+          <p class="tl">물 밑에서, 당신을 부르는 목소리</p>
+          <p class="desc">비 내리는 동네 은월동, 단골 장어집 수조 속 장어 한 마리가 유난히 눈에 밟힌다. 며칠 뒤 아내와 연락이 끊기고, 골목 끝 맨홀 아래에서 아내의 목소리가 들려온다. 들리는 목소리를 하나도 믿을 수 없는 하룻밤, 당신은 아내를 찾아 어두운 하수구로 내려간다.</p>
+          <div class="specs">
+            <div>Status<b>Alpha</b></div>
+            <div>Platform<b>Steam · PC</b></div>
+            <div>Release<b>2027 H1</b></div>
+            <div>Play time<b>1–1.5h</b></div>
+          </div>
+        </div>
+        <ul>
+          <li>장어집, 퇴근길 골목, 복도식 아파트. 익숙한 한국 동네가 공포의 무대가 돼요.</li>
+          <li>사람의 목소리를 흉내 내는 장어. 들리는 목소리가 진짜인지 끝까지 의심해야 해요.</li>
+          <li>장어는 쓰러뜨릴 수 없어요. 발소리와 불빛을 줄이고 숨어서 피하세요.</li>
+          <li>하룻밤 11장면으로 이어지는 이야기, 오래된 VHS 같은 화면과 한국어 더빙.</li>
+          <li class="chips" style="padding:14px 0 0"><span class="chip">UNITY 6</span><span class="chip">URP</span><span class="chip">1ST-PERSON</span><span class="chip">STORY HORROR</span></li>
+        </ul>
+      </div>
+    </article>
+    <div class="wide">
+      <figure><img src="assets/eel-01.webp" alt="장어집 식탁"><figcaption>장어집, 아내와 마주 앉은 식탁</figcaption></figure>
+      <figure><img src="assets/eel-02.webp" alt="장어집 간판"><figcaption>달못 민물장어 직판장</figcaption></figure>
+      <figure><img src="assets/eel-03.webp" alt="비 오는 밤 수족관"><figcaption>밤비 속 가게 앞 수족관</figcaption></figure>
+      <figure><img src="assets/eel-04.webp" alt="TV 속보"><figcaption>속보, 밤마다 하수구에서 부르는 소리</figcaption></figure>
+      <figure><img src="assets/eel-05.webp" alt="비 오는 골목"><figcaption>불 꺼진 골목, 끈적한 자국</figcaption></figure>
+      <figure><img src="assets/eel-06.webp" alt="하수구"><figcaption>손전등에 비친 하수구</figcaption></figure>
+    </div>
+  </div>
 
-<section id="how"><div class="wrap">
-  <div class="head reveal"><div><span class="idx">(02) — PROCESS</span><h2>How we build</h2></div><p>작은 스튜디오지만, 만드는 방식은 제대로.</p></div>
-  <div class="bento">
-    <div class="box w2 reveal"><span class="k">AUTOMATION</span><h4>푸시하면 스토어까지</h4><p>코드를 올리면 서명된 앱 번들이 자동으로 빌드되고 Google Play로 배포돼요.</p>
-      <div class="pipe"><span>git push</span><em>→</em><span>Jenkins</span><em>→</em><span>Docker</span><em>→</em><span>Signed AAB</span><em>→</em><span>Google Play</span></div></div>
-    <div class="box reveal"><span class="k">CRAFT</span><h4>직접 찍는 픽셀</h4><p>캐릭터, 금화, 이펙트까지 한 칸씩.</p></div>
-    <div class="box reveal"><span class="k">PRIVACY</span><h4>기기에 두기</h4><p>민감한 정보는 기기 밖으로 보내지 않아요.</p></div>
-    <div class="box reveal"><span class="k">ITERATE</span><h4>하루 만에 빌드</h4><p>아이디어에서 테스트 빌드까지 빠르게.</p></div>
-    <div class="box reveal"><span class="k">INSIGHT</span><h4>데이터로 다듬기</h4><p>오류와 사용 흐름을 보고 고쳐요.</p></div>
-    <div class="box w2 reveal"><span class="k">STACK</span><h4>Tools</h4>
-      <div class="pipe"><span>HTML · Canvas</span><span>Java · Android</span><span>Gradle</span><span>Play Billing</span><span>Firebase</span><span>Jenkins</span><span>Docker</span><span>GitHub</span></div></div>
+  <div class="proj reveal" id="cards">
+    <div class="ptag"><b>03</b> MOBILE · ROGUELIKE DECKBUILDER</div>
+    <article class="cac">
+      <div class="info">
+        <img class="logo" src="assets/cac-logo.webp" alt="Cast a Card">
+        <span class="ko">한 장의 군단</span>
+        <h3>카드 한 장으로 군단을 소환하는 로그라이크 전략</h3>
+        <p class="desc">손에 쥔 병사 카드를 전장에 직접 놓으면, 그 자리에서 군단이 깨어나 스스로 싸워요. 같은 병사를 겹쳐 더 강하게 키우고, 아이템과 전술 카드로 전황을 바꾸며 갈림길 지도를 따라 보스에게 다가가세요.</p>
+        <div class="flow"><span>갈림길</span><em>→</em><span>카드 뽑기</span><em>→</em><span>배치·합체</span><em>→</em><span>자동 전투</span><em>→</em><span>보상</span><em>→</em><span>보스</span><em>→</em><span>훈련소</span></div>
+        <div class="specs">
+          <div>Status<b>In development</b></div>
+          <div>Platform<b>Android · iOS</b></div>
+          <div>Engine<b>Godot 4</b></div>
+        </div>
+      </div>
+      <div class="fan">
+        <img src="assets/cac-infantry.webp" alt="보병 카드">
+        <img src="assets/cac-light_bow.webp" alt="가벼운 시위 카드">
+        <img src="assets/cac-archer.webp" alt="궁병 카드">
+      </div>
+    </article>
+    <div class="shots" style="--n:6">
+      <figure><img src="assets/cac-01.webp" alt="메인 메뉴"><figcaption>01 — 메인 메뉴</figcaption></figure>
+      <figure><img src="assets/cac-02.webp" alt="갈림길 지도"><figcaption>02 — 갈림길 지도</figcaption></figure>
+      <figure><img src="assets/cac-03.webp" alt="카드 배치"><figcaption>03 — 전장에 카드 배치</figcaption></figure>
+      <figure><img src="assets/cac-04.webp" alt="덱 보기"><figcaption>04 — 덱 보기</figcaption></figure>
+      <figure><img src="assets/cac-05.webp" alt="자동 전투"><figcaption>05 — 자동 전투</figcaption></figure>
+      <figure><img src="assets/cac-06.webp" alt="훈련소"><figcaption>06 — 훈련소 강화</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
+
+
 <section class="outro" id="contact"><div class="wrap reveal">
-  <p class="idx">(03) — SAY HI</p>
+  <p class="idx">(02) — SAY HI</p>
   <p class="big">Let's make<br>something fun<em>,</em><br>anyway<em>.</em></p>
   <a class="btn" href="https://github.com/hahahohohun/hahahohohun.github.io/issues" target="_blank" rel="noopener">문의 · 피드백 남기기 →</a>
 </div></section>
